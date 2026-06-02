@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile</title>
+    <style>
+        body {
+            background-color: #e3f2fd;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        h1 {
+            text-align: center;
+            margin-top: 20px;
+            color: #0d47a1;
+        }
+
+        h2 {
+            text-align: center;
+            color: #1565c0;
+        }
+
+        form {
+            width: 40%;
+            margin: 20px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        form input {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0 15px 0;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #1976d2;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0d47a1;
+        }
+
+        ol {
+            width: 70%;
+            margin: 30px auto;
+            padding: 0;
+        }
+
+        li {
+            list-style: none;
+            background: white;
+            margin-bottom: 10px;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 0 5px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+
+        li:hover {
+            transform: scale(1.02);
+        }
+
+        .price {
+            color: green;
+            font-weight: bold;
+        }
+
+        .discount {
+            color: red;
+        }
+    </style>
+</head>
+</head>
+<body>
+    <h1>Student Management System</h1>
+    {% comment %} <h2>Add New Student</h2> {% endcomment %}
+    <form method="POST">
+        {% csrf_token %}
+        {{form.as_p}}
+        <button type = "Submit">Add Student</button>
+    </form>
+    <form method="GET" action = "/search/" style = "margin-bottom:20px:">
+    <input type = "text" name="q" placeholder = "Search Student....."
+    style="padding:8px; width:200px;">
+    <button type="submit">Search</button>
+    </form>
+
+
+    <ol>
+        {% for x in student %}
+        <li>
+            <strong>{{x.name }}</strong><br>
+            <strong>{{x.subject}}</strong><br>
+            <strong>{{x.age}}</strong><br>
+            <strong>{{x.marks}}</strong><br>
+            <a href="/edit/{{x.id}}">✏️ Edit</a> |
+            <a href="/delete/{{x.id}}">❌ Delete</a>
+        </li>
+        {% endfor %}
+    </ol>
+</body>
+</html>
